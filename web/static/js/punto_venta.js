@@ -1,4 +1,4 @@
-// Punto de venta: se eligen articulos y se agregan al carrito.
+// Punto de venta: se eligen articulos, se agregan al carrito y se cobra.
 
 let productos = []; // los productos que vienen de la API
 let carrito = [];   // cada elemento: {producto_id, nombre, cantidad, precio_unitario}
@@ -49,6 +49,24 @@ function agregar() {
 function quitar(posicion) {
     carrito.splice(posicion, 1); // borra 1 elemento en esa posicion
     actualizarTabla();
+}
+
+// Manda el carrito a la API para registrar la venta
+async function cobrar() {
+    if (carrito.length === 0) {
+        alert("El carrito esta vacio");
+        return;
+    }
+
+    try {
+        const venta = await registrarVenta(carrito);
+        alert("Venta #" + venta.id + " registrada.\nTotal: " + dinero(venta.total));
+        carrito = [];
+        actualizarTabla();
+        cargarProductos(); // el stock cambio, se recarga el select
+    } catch (error) {
+        alert(error.message); // por ejemplo: no hay suficiente stock
+    }
 }
 
 // Vuelve a dibujar la tabla con lo que hay en el carrito y calcula el total

@@ -14,3 +14,7 @@ def punto_venta(request):
 
 def stock(request):
     return render(request, "stock.html")
+
+
+def historial(request):
+    return render(request, "historial.html")
