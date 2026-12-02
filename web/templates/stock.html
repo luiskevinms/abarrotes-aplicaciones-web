@@ -11,6 +11,8 @@
         <a href="/">&larr; Menu</a>
         <h1>Stock</h1>
 
+        <button onclick="nuevoProducto()">Nuevo producto</button>
+
         <table>
             <thead>
                 <tr>
@@ -19,11 +21,27 @@
                     <th>Nombre</th>
                     <th>Precio</th>
                     <th>Stock</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody id="tablaProductos"></tbody>
         </table>
     </main>
+
+    <!-- Ventana para crear o editar un producto. Se abre con showModal() -->
+    <dialog id="dlgProducto">
+        <form id="formProducto" onsubmit="guardarProducto(event)">
+            <h2 id="tituloDialogo">Nuevo producto</h2>
+
+            <label>Codigo <input id="txtCodigo" required></label>
+            <label>Nombre <input id="txtNombre" required></label>
+            <label>Precio <input id="txtPrecio" type="number" step="0.01" min="0" required></label>
+            <label>Stock <input id="txtStock" type="number" min="0" required></label>
+
+            <button type="submit">Guardar</button>
+            <button type="button" onclick="cerrarDialogo()">Cancelar</button>
+        </form>
+    </dialog>
 
     <script src="/static/js/api.js"></script>
     <script src="/static/js/stock.js"></script>

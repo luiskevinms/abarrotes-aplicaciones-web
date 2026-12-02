@@ -56,6 +56,26 @@ th {
     background: #e8f5e9;
 }
 
+/* Dialogo del formulario de producto */
+dialog {
+    border: none;
+    border-radius: 6px;
+    padding: 20px;
+    width: 300px;
+}
+
+dialog label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+dialog input {
+    display: block;
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
 /* Menu principal: botones uno debajo de otro */
 .menu {
     max-width: 300px;
