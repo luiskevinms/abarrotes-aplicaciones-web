@@ -1,4 +1,4 @@
-// Pagina de Stock: lista de productos para agregar o editar.
+// Pagina de Stock: lista de productos para agregar, editar o eliminar.
 
 // Id del producto que se esta editando (null = producto nuevo)
 let idEditando = null;
@@ -24,6 +24,13 @@ async function cargarProductos() {
             btnEditar.textContent = "Editar";
             btnEditar.onclick = () => editarProducto(p);
             acciones.appendChild(btnEditar);
+
+            // Boton para eliminar este producto
+            const btnEliminar = document.createElement("button");
+            btnEliminar.textContent = "Eliminar";
+            btnEliminar.className = "peligro";
+            btnEliminar.onclick = () => borrarProducto(p);
+            acciones.appendChild(btnEliminar);
         }
     } catch (error) {
         alert(error.message);
@@ -75,6 +82,18 @@ async function guardarProducto(event) {
         cargarProductos();
     } catch (error) {
         alert(error.message);
+    }
+}
+
+// Pregunta y elimina el producto
+async function borrarProducto(p) {
+    if (!confirm("¿Eliminar " + p.nombre + "?")) return;
+
+    try {
+        await eliminarProducto(p.id);
+        cargarProductos();
+    } catch (error) {
+        alert(error.message); // por ejemplo: el producto ya aparece en ventas
     }
 }
 

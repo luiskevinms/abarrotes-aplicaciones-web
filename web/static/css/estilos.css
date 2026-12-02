@@ -38,6 +38,37 @@ button:hover,
     background: #1b5e20;
 }
 
+/* Boton rojo para eliminar o quitar */
+button.peligro {
+    background: #c62828;
+}
+
+button.peligro:hover {
+    background: #8e0000;
+}
+
+/* Separacion entre botones que estan juntos */
+td button {
+    margin-right: 4px;
+}
+
+/* Fila de controles (producto, cantidad, botones) */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra select,
+.barra input {
+    padding: 6px;
+}
+
+.barra input {
+    width: 70px;
+}
+
 /* Tablas */
 table {
     width: 100%;

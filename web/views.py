@@ -8,5 +8,9 @@ def inicio(request):
     return render(request, "index.html")
 
 
+def punto_venta(request):
+    return render(request, "punto_venta.html")
+
+
 def stock(request):
     return render(request, "stock.html")
