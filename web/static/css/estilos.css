@@ -52,6 +52,19 @@ td button {
     margin-right: 4px;
 }
 
+/* Filas del historial que se pueden seleccionar con clic */
+tr.seleccionable {
+    cursor: pointer;
+}
+
+tr.seleccionable:hover {
+    background: #f1f8e9;
+}
+
+tr.seleccionada {
+    background: #c8e6c9;
+}
+
 /* Fila de controles (producto, cantidad, botones) */
 .barra {
     display: flex;
