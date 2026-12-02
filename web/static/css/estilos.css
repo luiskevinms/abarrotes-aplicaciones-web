@@ -38,6 +38,24 @@ button:hover,
     background: #1b5e20;
 }
 
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background: #e8f5e9;
+}
+
 /* Menu principal: botones uno debajo de otro */
 .menu {
     max-width: 300px;
